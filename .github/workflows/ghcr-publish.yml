@@ -127,9 +127,8 @@ jobs:
           echo "new_tag=$new_tag" >> $GITHUB_OUTPUT
           echo "🏷️  Creating new tag: $new_tag"
           
-          # Create and push git tag
+          # Create git tag locally (no push needed)
           git tag -a "$new_tag" -m "Release $new_tag"
-          git push origin "$new_tag" || true
 
       # =====================================================================
       # Docker Image Build and Push
