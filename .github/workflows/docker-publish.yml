@@ -1,4 +1,4 @@
-name: Build and Push Docker Image to GHCR
+name: build and push to ghcr
 on:
   push:
     tags:
