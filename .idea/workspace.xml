@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e9ebb8c3-c4be-4aca-92a9-b8f88b9a41e4" name="Changes" comment="updated ghcr-publish.yml more readable with proper comments" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ibshafique&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:ibshafique/ai-cloud-workshop.git&quot;,
+    &quot;accountId&quot;: &quot;650fb0b0-029e-4d5b-b0e4-4ee602e4048e&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="342pfHuqCbDmRDwb0oQVtfpgJTS" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/ishraque/Desktop/Git_Repos/learnings/ai-cloud-workshop&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-a94e463ab2e7-intellij.indexing.shared.core-IU-243.26574.91" />
+        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-IU-243.26574.91" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="e9ebb8c3-c4be-4aca-92a9-b8f88b9a41e4" name="Changes" comment="" />
+      <created>1760421622408</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1760421622408</updated>
+      <workItem from="1760421623811" duration="4533000" />
+      <workItem from="1760435805835" duration="672000" />
+    </task>
+    <task id="LOCAL-00001" summary="updated .gitignore">
+      <option name="closed" value="true" />
+      <created>1760421737735</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1760421737735</updated>
+    </task>
+    <task id="LOCAL-00002" summary="feat: implement automated semantic versioning for Docker images&#10;&#10;  - Add version-bump workflow that auto-increments versions based on commit messages&#10;  - Update docker-publish workflow to avoid conflicts with new versioning system&#10;  - Support patch/minor/major version bumps using conventional commit format">
+      <option name="closed" value="true" />
+      <created>1760422796036</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1760422796036</updated>
+    </task>
+    <task id="LOCAL-00003" summary="fix: remove SHA-based and duplicate tags from Docker workflow&#10;&#10;  - Remove type=sha,prefix=sha- that created untagged SHA versions&#10;  - Remove type=ref,event=branch and duplicate latest tags&#10;  - Keep only semantic versioning and PR tags for clean image management">
+      <option name="closed" value="true" />
+      <created>1760423483486</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1760423483486</updated>
+    </task>
+    <task id="LOCAL-00004" summary="refactor: consolidate workflows into single CI/CD pipeline&#10;&#10;  - Merge version-bump.yml and docker-publish.yml into unified ci-cd.yml&#10;  - Maintain automatic version bumping and latest tag functionality&#10;  - Separate PR builds with pr-{number} tags&#10;  - Remove duplicate Docker builds and workflow redundancy">
+      <option name="closed" value="true" />
+      <created>1760424048916</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1760424048916</updated>
+    </task>
+    <task id="LOCAL-00005" summary="fix: prevent duplicate Docker builds from tag pushes&#10;&#10;  - Add tags-ignore to prevent workflow re-triggering when git tags are pushed&#10;  - Add fallback handling for git push operations&#10;  - Ensures single image build with version and latest tags only">
+      <option name="closed" value="true" />
+      <created>1760425420892</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1760425420892</updated>
+    </task>
+    <task id="LOCAL-00006" summary="updated README.md">
+      <option name="closed" value="true" />
+      <created>1760425679917</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1760425679917</updated>
+    </task>
+    <task id="LOCAL-00007" summary="updated ghcr-publish.yml more readable with proper comments">
+      <option name="closed" value="true" />
+      <created>1760426303880</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1760426303880</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="updated .gitignore" />
+    <MESSAGE value="feat: implement automated semantic versioning for Docker images&#10;&#10;  - Add version-bump workflow that auto-increments versions based on commit messages&#10;  - Update docker-publish workflow to avoid conflicts with new versioning system&#10;  - Support patch/minor/major version bumps using conventional commit format" />
+    <MESSAGE value="fix: remove SHA-based and duplicate tags from Docker workflow&#10;&#10;  - Remove type=sha,prefix=sha- that created untagged SHA versions&#10;  - Remove type=ref,event=branch and duplicate latest tags&#10;  - Keep only semantic versioning and PR tags for clean image management" />
+    <MESSAGE value="refactor: consolidate workflows into single CI/CD pipeline&#10;&#10;  - Merge version-bump.yml and docker-publish.yml into unified ci-cd.yml&#10;  - Maintain automatic version bumping and latest tag functionality&#10;  - Separate PR builds with pr-{number} tags&#10;  - Remove duplicate Docker builds and workflow redundancy" />
+    <MESSAGE value="fix: prevent duplicate Docker builds from tag pushes&#10;&#10;  - Add tags-ignore to prevent workflow re-triggering when git tags are pushed&#10;  - Add fallback handling for git push operations&#10;  - Ensures single image build with version and latest tags only" />
+    <MESSAGE value="updated README.md" />
+    <MESSAGE value="updated ghcr-publish.yml more readable with proper comments" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated ghcr-publish.yml more readable with proper comments" />
+  </component>
+</project>
