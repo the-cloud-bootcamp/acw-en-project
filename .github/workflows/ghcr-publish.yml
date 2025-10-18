@@ -1,0 +1,208 @@
+# =============================================================================
+# CI/CD Pipeline for Automated Docker Image Building and Semantic Versioning
+# =============================================================================
+#
+# This workflow automatically:
+# 1. Bumps semantic version based on commit messages
+# 2. Builds and pushes Docker images to GitHub Container Registry
+# 3. Handles both main branch deployments and PR builds
+#
+# Version Bump Rules:
+# - patch (1.0.0 → 1.0.1): Regular commits, bug fixes
+# - minor (1.0.0 → 1.1.0): Commits with "feat:" or "feature:" prefix  
+# - major (1.0.0 → 2.0.0): Commits with "BREAKING CHANGE" or "!" suffix
+#
+# =============================================================================
+
+name: ghcr-publish
+
+on:
+  push:
+    branches:
+      - main
+    tags-ignore:
+      - '**'  # Ignore tag pushes to prevent duplicate runs
+  pull_request:
+    branches:
+      - main
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  # ==========================================================================
+  # Main Branch: Version Bumping and Production Image Build
+  # ==========================================================================
+  version-and-build:
+    name: Version Bump and Build Production Image
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write      # Required for creating git tags
+      packages: write      # Required for pushing to GHCR
+      id-token: write      # Required for OIDC token generation
+      attestations: write  # Required for build provenance
+
+    outputs:
+      new_tag: ${{ steps.bump.outputs.new_tag }}
+
+    steps:
+      # =====================================================================
+      # Setup and Configuration
+      # =====================================================================
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history needed for version calculation
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure Git for automated commits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      # =====================================================================
+      # Semantic Version Calculation
+      # =====================================================================
+      - name: Get latest git tag
+        id: get_tag
+        run: |
+          # Get the most recent tag, default to v0.0.0 if none exists
+          latest_tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
+          echo "latest_tag=$latest_tag" >> $GITHUB_OUTPUT
+          echo "📋 Current latest tag: $latest_tag"
+
+      - name: Determine version bump type from commit message
+        id: bump_type
+        run: |
+          commit_msg="${{ github.event.head_commit.message }}"
+          echo "📝 Analyzing commit: $commit_msg"
+          
+          # Check for major version indicators
+          if echo "$commit_msg" | grep -q "BREAKING CHANGE\|^feat!\|^fix!\|^chore!"; then
+            echo "bump_type=major" >> $GITHUB_OUTPUT
+            echo "🔥 MAJOR version bump detected"
+          # Check for minor version indicators  
+          elif echo "$commit_msg" | grep -q "^feat\|^feature"; then
+            echo "bump_type=minor" >> $GITHUB_OUTPUT
+            echo "✨ MINOR version bump detected"
+          # Default to patch version
+          else
+            echo "bump_type=patch" >> $GITHUB_OUTPUT
+            echo "🩹 PATCH version bump detected"
+          fi
+
+      - name: Calculate and create new version tag
+        id: bump
+        run: |
+          latest_tag="${{ steps.get_tag.outputs.latest_tag }}"
+          bump_type="${{ steps.bump_type.outputs.bump_type }}"
+          
+          # Parse current version (remove 'v' prefix)
+          version=${latest_tag#v}
+          IFS='.' read -ra VERSION_PARTS <<< "$version"
+          major=${VERSION_PARTS[0]:-0}
+          minor=${VERSION_PARTS[1]:-0}
+          patch=${VERSION_PARTS[2]:-0}
+          
+          # Apply version bump logic
+          case $bump_type in
+            major) 
+              major=$((major + 1))
+              minor=0
+              patch=0
+              ;;
+            minor) 
+              minor=$((minor + 1))
+              patch=0
+              ;;
+            patch) 
+              patch=$((patch + 1))
+              ;;
+          esac
+          
+          # Create new tag
+          new_tag="v$major.$minor.$patch"
+          echo "new_tag=$new_tag" >> $GITHUB_OUTPUT
+          echo "🏷️  Creating new tag: $new_tag"
+          
+          # Create git tag locally (no push needed)
+          git tag -a "$new_tag" -m "Release $new_tag"
+
+      # =====================================================================
+      # Docker Image Build and Push
+      # =====================================================================
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push production Docker image
+        id: build
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64  # Multi-architecture support
+          push: true
+          tags: |
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.bump.outputs.new_tag }}
+            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
+          cache-from: type=gha  # Use GitHub Actions cache
+          cache-to: type=gha,mode=max
+
+      # =====================================================================
+      # Security and Compliance
+      # =====================================================================
+      - name: Generate build attestation for supply chain security
+        uses: actions/attest-build-provenance@v1
+        with:
+          subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+
+  # ==========================================================================
+  # Pull Request: Build Test Images
+  # ==========================================================================
+  pr-build:
+    name: Build PR Test Image
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read   # Required for code checkout
+      packages: write  # Required for pushing to GHCR
+
+    steps:
+      # =====================================================================
+      # Setup
+      # =====================================================================
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # =====================================================================
+      # Build PR-specific Image
+      # =====================================================================
+      - name: Build and push PR test image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64  # Multi-architecture support
+          push: true
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:pr-${{ github.event.number }}
+          cache-from: type=gha  # Use GitHub Actions cache
+          cache-to: type=gha,mode=max
